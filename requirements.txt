@@ -1,6 +1,6 @@
 flask
 pandas
-sklearn
+sklearn-learn
 joblib
 gnunicorn
 request
