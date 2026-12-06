@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Used Phone Price Estimator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <main class="card">
+        <header class="card-header">
+            <span class="badge">Resale Valuation</span>
+            <h1>Used Phone Price Estimator</h1>
+            <p>Select your device specs to get an instant resale estimate</p>
+        </header>
+
+        <form method="POST" action="/">
+            <!-- Brand & Age -->
+            <div class="grid-2">
+                <div class="field">
+                    <label for="brand">Brand</label>
+                    <select id="brand" name="brand" required>
+                        <option value="Apple">Apple</option>
+                        <option value="Samsung" selected>Samsung</option>
+                        <option value="Motorola">Motorola</option>
+                        <option value="Realme">Realme</option>
+                        <option value="Vivo">Vivo</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="age_months">Age (Months)</label>
+                    <input type="number" id="age_months" name="age_months" placeholder="e.g., 18" min="0" max="120" required>
+                </div>
+            </div>
+
+            <!-- RAM & Storage -->
+            <div class="grid-2">
+                <div class="field">
+                    <label for="ram_gb">RAM</label>
+                    <select id="ram_gb" name="ram_gb" required>
+                        <option value="2">2 GB</option>
+                        <option value="3">3 GB</option>
+                        <option value="4">4 GB</option>
+                        <option value="6">6 GB</option>
+                        <option value="8" selected>8 GB</option>
+                        <option value="12">12 GB</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="storage_gb">Storage</label>
+                    <select id="storage_gb" name="storage_gb" required>
+                        <option value="32">32 GB</option>
+                        <option value="64">64 GB</option>
+                        <option value="128" selected>128 GB</option>
+                        <option value="256">256 GB</option>
+                        <option value="512">512 GB</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Condition (Interactive Pill Selector) -->
+            <div class="field">
+                <label>Physical Condition</label>
+                <div class="pill-group three-col">
+                    <input type="radio" id="cond_like_new" name="condition" value="like_new" checked>
+                    <label for="cond_like_new">Like New</label>
+
+                    <input type="radio" id="cond_good" name="condition" value="good">
+                    <label for="cond_good">Good</label>
+
+                    <input type="radio" id="cond_fair" name="condition" value="fair">
+                    <label for="cond_fair">Fair</label>
+                </div>
+            </div>
+
+            <!-- Box & Bill (Interactive Yes/No Toggles) -->
+            <div class="grid-2">
+                <div class="field">
+                    <label>Original Box</label>
+                    <div class="pill-group two-col">
+                        <input type="radio" id="box_yes" name="has_box" value="yes" checked>
+                        <label for="box_yes">Yes</label>
+
+                        <input type="radio" id="box_no" name="has_box" value="no">
+                        <label for="box_no">No</label>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label>Original Bill</label>
+                    <div class="pill-group two-col">
+                        <input type="radio" id="bill_yes" name="has_bill" value="yes" checked>
+                        <label for="bill_yes">Yes</label>
+
+                        <input type="radio" id="bill_no" name="has_bill" value="no">
+                        <label for="bill_no">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn-submit">Estimate Resale Price</button>
+        </form>
+
+        {% if price is not none %}
+        <div class="result-panel">
+            <span class="result-label">Estimated Value</span>
+            <div class="result-amount">₹{{ "{:,}".format(price) }}</div>
+        </div>
+        {% endif %}
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,197 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #0f172a;
+}
+
+.card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 460px;
+    padding: 32px;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.28);
+}
+
+.card-header {
+    margin-bottom: 24px;
+}
+
+.badge {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #059669;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+
+.card-header h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 4px;
+}
+
+.card-header p {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.field {
+    margin-bottom: 18px;
+}
+
+.field > label {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 7px;
+}
+
+input[type="number"],
+select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background-color: #f8fafc;
+    transition: all 0.18s ease;
+    cursor: pointer;
+}
+
+input[type="number"] {
+    cursor: text;
+}
+
+input[type="number"]:hover,
+select:hover {
+    border-color: #94a3b8;
+    background-color: #ffffff;
+}
+
+input[type="number"]:focus,
+select:focus {
+    outline: none;
+    border-color: #10b981;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+/* Segmented Pill Radio Controls */
+.pill-group {
+    display: grid;
+    gap: 8px;
+    background: #f1f5f9;
+    padding: 4px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.two-col {
+    grid-template-columns: 1fr 1fr;
+}
+
+.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
+.pill-group input[type="radio"] {
+    display: none;
+}
+
+.pill-group label {
+    text-align: center;
+    padding: 9px 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #475569;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    user-select: none;
+}
+
+.pill-group label:hover {
+    color: #0f172a;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.pill-group input[type="radio"]:checked + label {
+    background: #ffffff;
+    color: #059669;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+}
+
+/* Submit Button */
+.btn-submit {
+    width: 100%;
+    padding: 13px;
+    margin-top: 6px;
+    background: #10b981;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.18s ease, transform 0.1s ease;
+}
+
+.btn-submit:hover {
+    background: #059669;
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* Prediction Output Box */
+.result-panel {
+    margin-top: 22px;
+    padding: 18px;
+    background: #ecfdf5;
+    border: 1.5px solid #a7f3d0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.result-label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #047857;
+    margin-bottom: 4px;
+}
+
+.result-amount {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #065f46;
+}
